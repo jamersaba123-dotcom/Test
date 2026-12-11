@@ -1,0 +1,562 @@
+gg.setVisible(false)
+
+LANG = "mrx"
+local lastSelected = 0 
+local Sosyal = "@MRX"
+
+function selectLang()
+    local l = gg.choice({"Georgia", "English"}, nil, "Dil Sec / Select Language")
+    if l == 1 then LANG = "TR" end
+    if l == 2 then LANG = "EN" end
+end
+
+function t(tr, en)
+    if LANG == "TR" then return tr else return en end
+end
+
+selectLang()
+
+
+gg.alert(t(
+    "Bu script tamamen ücretsizdir!\nEğer satın aldıysanız dolandırıldınız demektir.\n\nGüncel scriptler için Telegram @C21_hck kanalımıza katılın.\n\nİçerisinde bulunan tüm özellikler çalışmaktadır ve ban riski yoktur. İyi oyunlar!", 
+    "This script is completely free!\nIf you bought it, you have been scammed.\n\nJoin our Telegram @C21_hck channel for updated scripts.\n\nAll features are working and there is no ban risk. Have a good game!"
+))
+
+GLabel   = "Car Parking"
+GProcess = "com.olzhas.carparking.multyplayer"
+GVersion = "4.9.13"
+
+local v = gg.getTargetInfo()
+
+if not v then
+    gg.alert(t("HEDEF OYUN BULUNAMADI!", "TARGET GAME NOT FOUND!"))
+    os.exit()
+end
+
+if not v.processName or v.processName:lower() ~= GProcess:lower() then
+    gg.alert(t(
+        "YANLIS OYUN!\n\nDesteklenen:\n"..GLabel.."\n"..GProcess.."\n\nSecili:\n"..(v.label or "???").."\n"..(v.processName or "???"),
+        "WRONG GAME!\n\nSupported:\n"..GLabel.."\n"..GProcess.."\n\nSelected:\n"..(v.label or "???").."\n"..(v.processName or "???")
+    ))
+    os.exit()
+end
+
+if not v.versionName or v.versionName ~= GVersion then
+    gg.alert(t(
+        "UYUMSUZ SURUM!\n\nGerekli:\n"..GVersion.."\n\nSeninki:\n"..(v.versionName or "???"),
+        "INCOMPATIBLE VERSION!\n\nRequired:\n"..GVersion.."\n\nYours:\n"..(v.versionName or "???")
+    ))
+    os.exit()
+end
+
+function Baslik()
+    return "telegram | tiktok\n adres: "..Sosyal.."\n"
+end
+
+function setvalue(address, flags, value)
+    local tt = {}
+    tt[1] = {}
+    tt[1].address = address
+    tt[1].flags = flags
+    tt[1].value = value
+    gg.setValues(tt)
+end
+gg.searchNumber("0", 4)
+gg.clearResults()
+
+function main()
+    local menu = gg.choice({
+        t("ქოინები", "Coin"), t("ფული", "Money"), t("რბოლა", "Race"),
+        t("მანქნის დაკოპირება", "Car Copy [Room]"), t("გახსნა", "Unlock"),
+        t("გადაკეთება", "Modify"), t("გრძელი სახელი", "Long Name [Lobby]"),
+        t("გრძელი სახელის გახსნა", "Long Name Bypass"), t("განათება მანქნის", "Chrome [Lobby]"),
+        t("უფო", "UFO [Lobby]"), t("მეფის წოდება", "King Rank"),
+        t("იდ", "ID"), t("მანქნის კით", "Body Kit [Lobby]"),
+        t("გართობა მრხ", "Fun"), t("ენა", "Language Select"),
+        t("გასვლა", "Exit")
+    }, lastSelected, Baslik())
+
+    if menu == nil then return end
+    lastSelected = menu 
+
+    if menu == 1 then coin()
+    elseif menu == 2 then para()
+    elseif menu == 3 then yaris()
+    elseif menu == 4 then araba()
+    elseif menu == 5 then kilitAcMenusu()
+    elseif menu == 6 then modifiyeMenusu()
+    elseif menu == 7 then uzunisim()
+    elseif menu == 8 then bypass()
+    elseif menu == 9 then krom()
+    elseif menu == 10 then ufo()
+    elseif menu == 11 then king()
+    elseif menu == 12 then id()
+    elseif menu == 13 then govdeMenu()
+    elseif menu == 14 then eglenceMenusu()
+    elseif menu == 15 then selectLang()
+    elseif menu == 16 then cikisYap() end
+end
+
+local statusDansAraba = false
+local statusKayanAraba = false
+
+function eglenceMenusu()
+    local dansText = statusDansAraba and t("Dans Araba [Açık]", "Dancing Car [On]") or t("Dans Araba [Kapalı]", "Dancing Car [Off]")
+    local kayanText = statusKayanAraba and t("Kayan Araba [Açık]", "Drifting / Sliding Car [On]") or t("Kayan Araba [Kapalı]", "Drifting / Sliding Car [Off]")
+
+    local eg = gg.choice({
+        t("Araba Kapi Kilidini Ac [Oda]", "Unlock Car Doors [Room]"),
+        dansText, kayanText, t("Geri", "Back")
+    }, 1, t("Eglence Menusu", "Fun Menu"))
+
+    if eg == nil then return end
+    
+    if eg == 1 then arabaKapiAc()
+    elseif eg == 2 then dansAraba()
+    elseif eg == 3 then kayanAraba()
+    elseif eg == 4 then main() end
+end
+
+function dansAraba()
+    local Tester = gg.getRangesList('libunity.so')[2].start
+    local v = 0x1A86F8
+    statusDansAraba = not statusDansAraba
+    if statusDansAraba then
+        setvalue(Tester + v, 16, "-99999")
+        gg.toast(t("Dans Araba: Açık", "Dancing Car: On!"))
+    else
+        setvalue(Tester + v, 16, "100000000")
+        gg.toast(t("Dans Araba: Kapalı", "Dancing Car: Off!"))
+    end
+end
+
+function kayanAraba()
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    local v = 0x1760BD0
+    statusKayanAraba = not statusKayanAraba
+    if statusKayanAraba then
+        setvalue(Tester + v, 16, "999999999999999")
+        gg.toast(t("Kayan Araba: Açık", "Drifting / Sliding Car: On!"))
+    else
+        setvalue(Tester + v, 16, "3,6")
+        gg.toast(t("Kayan Araba: Kapalı", "Drifting / Sliding Car: Off!"))
+    end
+end
+
+function arabaKapiAc()
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    setvalue(Tester + 0x3E60D6C + 0x194, 4, "~A8 LDRB W0, [X8,#0xC8]")
+    setvalue(Tester + 0x458886C + 0x1C, 4, "~A8 MOV W20, #0x1")
+    setvalue(Tester + 0x3DF4408 + 0xE0, 4, "~A8 LDRB W0, [X20,#0xE96]")
+    setvalue(Tester + 0x3DF4408 + 0xE4, 4, "~A8 CBNZ W0, [PC,#0x18]")
+    if valueFromClass("VehicleData", "0xC8 B", "1") then
+        local res = gg.getResults(1000)
+        for _, val in ipairs(res) do val.value = 0; val.freeze = true end
+        gg.setValues(res)
+        gg.addListItems(res)
+        gg.clearResults()
+        gg.toast(t("açık", "on!"))
+    else
+        gg.toast(t("Bulunamadı!", "Not found!"))
+    end
+end
+
+function cikisYap()
+    gg.toast(t("kapandı...", "off...."))
+    gg.clearResults()
+    os.exit()
+end
+print("by: Cebrail ")
+
+function coin()
+    local p = gg.prompt({t("Coin miktarı:", "Coin amount:")}, {"30000"}, {"number"})
+    if not p then return end
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    local v = 0x3F80F1C
+    setvalue(Tester + v + 0x20, 4, "~A8 LDR W20, [PC,#0x150]")
+    setvalue(Tester + v + 0x170, 4, p[1])
+    gg.alert(t("Kolay park seviyesine gir ve lobiye geri dön.", "Enter easy park level and return to the lobby."))
+    gg.toast(t("açık", "on!"))
+end
+
+function para()
+    local p = gg.prompt({t("Para Miktarı", "Money Amount")}, {"50000000"}, {"number"})
+    if not p then return end
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    local v = 0x3F9FDF0
+    setvalue(Tester + v + 0x134, 4, "~A8 LDR S1, [PC,#-0x104]")
+    setvalue(Tester + v + 0x30, 16, p[1])
+    gg.alert(t("Paraya tıklayın", "Click on money"))
+    gg.toast(t("açık", "on!"))
+end
+
+local speedConfig = {{"1.1", "9999"}, {"3.6", "9999"}, {"10000000", "4E-5"}}
+local toggle, revert = false, nil
+
+function edit(reg, sV, eV)
+    gg.setRanges(reg)
+    gg.searchNumber(sV, gg.TYPE_FLOAT)
+    local res = gg.getResults(1000)
+    local old = gg.getValues(res)
+    gg.editAll(eV, gg.TYPE_FLOAT)
+    gg.clearResults()
+    return old
+end
+
+function yaris()
+    if toggle then
+        for _, d in ipairs(revert or {}) do gg.setValues(d) end
+        revert, toggle = nil, false
+        return gg.toast(t("Hizli Araba Kapandi", "Fast Car OFF"))
+    end
+    toggle = true
+    revert = {}
+    for _, cfg in ipairs(speedConfig) do
+        table.insert(revert, edit(gg.REGION_CODE_APP, cfg[1], cfg[2]))
+    end
+    gg.toast(t("Hizli Araba Acildi", "Fast Car Enabled"))
+end
+
+function araba()
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    setvalue(Tester + 0x464B9E8 + 0x24, 4, "~A8 MOV W20, W0")
+    setvalue(Tester + 0x464C268 + 0x38, 4, "~A8 MOV X22, XZR")
+    setvalue(Tester + 0x464C268 + 0x3C, 4, "~A8 MOV W23, #9999")
+    gg.alert(t(
+        "Arabayı istediğiniz kadar satabilir veya takas edebilirsiniz.",
+        "You can sell or trade the car as many times as you want."
+    ))
+    gg.toast(t("açık", "on!"))
+end
+
+function kilitAcMenusu()
+    local kilit = gg.choice({
+        t("Premium Elbise [Lobi]", "Premium Outfit [Lobby]"), t("Premium Arabalar", "Premium Cars"),
+        t("Etkinlik Arabaları", "Event Cars"), t("Tüm arabalar", "All Cars"),
+        t("Paket arabaları", "Pack Cars"), t("Lamborghini", "Lamborghini"),
+        t("Premium Kit", "Premium Kit"), t("W16", "W16"),
+        t("Premium jant", "Premium Wheels"), t("Ev3", "Ev3"),
+        t("Tüm Kilitleri Aç", "Unlock All"), t("Toyota Crown", "Toyota Crown"),
+        t("Volkswagen Beetle", "Volkswagen Beetle"), t("Siren", "Siren"),
+        t("Korna Menüsü", "Horn Menu"), t("Geri", "Back")
+    }, lastKilitSelected or 0, Baslik())
+
+    if kilit == nil then return end
+    lastKilitSelected = kilit
+
+    local funcs = {
+        elbise, premium_arabalar, etkinlik_arabalari, tum_arabalar,
+        paket_arabalari, lamborghini, premium_kit, w16,
+        premium_jant, ev3, kilid_ac_menu, crown,
+        beetle, siren, kornaMenusu, function() main() end
+    }
+    if funcs[kilit] then funcs[kilit]() end
+end
+
+function elbise()
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    local v = 0x44AB6E4
+    setvalue(Tester + v, 4, "~A8 MOV W0, #1")
+    setvalue(Tester + v + 0x4, 4, "~A8 RET")
+    
+    if valueFromClass("OnePersonDataKit", "0x3C D") then
+        gg.refineNumber("1~99", 4) 
+        local r = gg.getResults(gg.getResultsCount())
+        local filtered = filterExactClassAndOffset(r, "OnePersonDataKit", 0x3C)
+        if #filtered > 0 then
+            for i, val in ipairs(filtered) do
+                filtered[i].value = "0" 
+            end 
+            gg.setValues(filtered)
+            gg.toast(t("açık", "on"))
+        end 
+        gg.clearResults()
+    end 
+end
+
+function premium_arabalar()
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    setvalue(Tester + 0x53860A8 + 0x18, 4, "~A8 MOV W20, W1")
+    gg.alert(t("Premium arabaları satın al", "Buy premium cars"), t("Tamam", "OK"))
+end
+
+function etkinlik_arabalari()
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    setvalue(Tester + 0x5DC123C + 0x40, 4, "~A8 MOV W1, #0x1")
+    gg.alert(t("Kolay park seviyesine gir, lobiye geri dön ve arabaları satın al.", "Enter Easy Parking level, return to the lobby, and buy the cars."), t("Tamam", "OK"))
+end
+
+function tum_arabalar()
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    setvalue(Tester + 0x4AFC46C + 0x6C, 4, "~A8 MOV W0, #0x1")
+    gg.alert(t("Kolay park seviyesine gir ve lobiye geri dön.", "Enter easy park level and return to the lobby."))
+    gg.toast(t("açık", "on!"))
+end
+
+function paket_arabalari()
+    gg.alert(t(
+        "Ford Model A\nToyota Camry\nCan-Am Maverick\n\nkilitleri açıldı, satın alabilirsiniz.\n\nalmak istediğiniz araca gidin ve GG tıklayın",
+        "Ford Model A\nToyota Camry\nCan-Am Maverick\n\nLocks unlocked, you can purchase them.\n\nGo to the vehicle you want to buy and click GG"
+    ))
+    while not gg.isVisible() do end
+    gg.setVisible(false)
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    setvalue(Tester + 0x44A7AA0 + 0x24, 4, "~A8 MOV W20, #0x1")
+    
+    local Tester2 = gg.getRangesList('libil2cpp.so')[2].start
+    setvalue(Tester2 + 0x53860A8 + 0x18, 4, "~A8 MOV W20, W1")
+    gg.toast(t("açık", "on"))
+    gg.alert(t("Aracı satın aldıktan sonra GG tıklayın", "After purchasing the vehicle, click GG"))
+    while not gg.isVisible() do end
+    gg.setVisible(false)
+    
+    setvalue(Tester2 + 0x53860A8 + 0x18, 4, "~A8 MOV W20, W2")
+    setvalue(Tester + 0x44A7AA0 + 0x24, 4, "~A8 MOV W20, W1")
+    gg.toast(t("kapalı", "off"))
+end
+
+function lamborghini()
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    setvalue(Tester + 0x5E08E64 + 0x34, 4, "~A8 MOV W0, WSP")
+    setvalue(Tester + 0x5DC123C + 0x40, 4, "~A8 MOV W1, #0x1")
+    gg.alert(t("Kolay park seviyesine gir, lobiye geri dön ve arabaları satın al.", "Enter Easy Parking level, return to the lobby, and buy the cars."), t("Tamam", "OK"))
+end
+
+function premium_kit() 
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    setvalue(Tester + 0x3DE8ACC, 4, "D2800000h")
+    setvalue(Tester + 0x3DE8ACC + 0x4, 4, "~A8 RET")
+    gg.toast(t("açık", "on"))
+end
+
+function w16() 
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    setvalue(Tester + 0x3EE3BFC + 0xB4, 4, "~A8 CMP W22, W0")
+    gg.toast(t("açık", "on"))
+end
+
+function premium_jant() 
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    setvalue(Tester + 0x50284C8 + 0x15C, 4, "~A8 AND W0, W8, #0x1")
+    gg.toast(t("açık", "on"))
+end
+
+function ev3() 
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    setvalue(Tester + 0x3F0F604 + 0x158, 4, "~A8 CMP W19, #0x1")
+    gg.toast(t("açık", "on"))
+end
+
+function kilid_ac_menu()
+    local secim = gg.choice({
+        t("Kilitleri Aç", "Unlock All"),
+        t("Ban Kaldır [Karakter]", "Remove Ban [Character]"),
+        t("Geri", "Back")
+    }, lastKilitAcSelected or 0, Baslik())
+
+    if secim == nil then return end
+    lastKilitAcSelected = secim
+
+    if secim == 1 then tum_kilitleri_ac()
+    elseif secim == 2 then ban_kaldir()
+    elseif secim == 3 then main() end
+end
+
+function tum_kilitleri_ac()
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    local v = 0x53860A8
+    setvalue(Tester + v + 0x18, 4, "~A8 MOV W20, W1")
+    setvalue(Tester + v + 0x14, 4, "~A8 MOV X22, X1")
+    gg.alert(t("Kilitler Açıldı! Oyunu yeniden başlatın.", "Unlocked! Restart the game."))
+end
+
+function ban_kaldir()
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    local v = 0x53860A8
+    setvalue(Tester + v + 0x1C, 4, "~A8 MOV X23, X0")
+    gg.alert(t("Elbise yerine gidip GG'ye tıklayın...", "Go to clothes and click GG..."))
+    while not gg.isVisible() do end
+    gg.setVisible(false)
+    setvalue(Tester + v + 0x1C, 4, "~A8 MOV X23, X1")
+    gg.alert(t("Karakteri bayan yapıp lobiye dönün.", "Change to female and return to lobby."))
+end
+
+function crown()
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    setvalue(Tester + 0x502879C + 0xE8, 4, "D2800000h")
+    gg.toast(t("açık", "on"))
+end
+
+function beetle()
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    local v = 0x3D96C10
+    setvalue(Tester + v, 4, "~A8 MOV W8, #0x11D")
+    setvalue(Tester + v + 0x4, 4, "~A8 STR W8, [X21]")
+    gg.alert(t("Herhangi bir arabayı satın al, aldıktan sonra GG'ye tıkla", "Buy any car, then tap GG after purchasing it"))
+    while not gg.isVisible() do end
+    gg.setVisible(false)
+    setvalue(Tester + v, 4, "~A8 FMOV S0, WZR")
+    setvalue(Tester + v + 0x4, 4, "~A8 MOV X1, XZR")
+    gg.toast(t("açık", "on"))
+end
+
+function siren()
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    local v = 0x5028634
+    setvalue(Tester + v, 4, "~A8 MOV W0, #1")
+    setvalue(Tester + v + 0x4, 4, "~A8 RET")
+    gg.toast(t("açık", "on"))
+end
+
+function kornaMenusu()
+    local korna = gg.choice({
+        t("Korna 2", "Horn 2"), t("Korna 3", "Horn 3"), t("Korna 4", "Horn 4"),
+        t("Korna 5", "Horn 5"), t("Korna 6", "Horn 6"), t("Geri", "Back")
+    }, lastKornaSelected or 0, Baslik())
+
+    if korna == nil then return end
+    lastKornaSelected = korna
+
+    if korna >= 1 and korna <= 5 then
+        kornaGenel(korna + 1)
+    elseif korna == 6 then
+        kilitAcMenusu()
+    end
+end
+
+function kornaGenel(index)
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    gg.alert(t("Birinci kornayı satın al, geri gel ve GG'ye tıkla", "Buy the first horn, go back, and tap GG"))
+    local v = 0x3E1B90C
+    setvalue(Tester + v + 0x28, 4, "~A8 MOV W21, W1")
+    while not gg.isVisible() do end
+    gg.setVisible(false)
+    setvalue(Tester + v + 0x28, 4, "~A8 MOV W21, #" .. (index - 1))
+    gg.alert(t("Kornayı satın al", "Buy horn"))
+    gg.toast(t("açık", "on"))
+end
+
+function modifiyeMenusu()
+    local mod = gg.choice({
+        t("Tapon Sök [Lobi]", "Remove Cap [Lobby]"),
+        t("Lastik 0 [Oda]", "Tire 0 [Room]"),
+        t("Hasarsız Araba", "No Damage Car"),
+        t("Geri", "Back")
+    }, lastModSelected or 0, Baslik())
+
+    if mod == nil then return end
+    lastModSelected = mod
+
+    if mod == 1 then tapon()
+    elseif mod == 2 then lastik()
+    elseif mod == 3 then hasarsizaraba()
+    elseif mod == 4 then main() end
+end
+
+function tapon()
+    gg.alert(t("1. Tamponu satın alın ve GG'ye tıklayın", "1. Purchase the bumper and click GG"))
+    while not gg.isVisible() do end
+    gg.setVisible(false)
+
+    gg.setRanges(gg.REGION_ANONYMOUS)
+    gg.searchNumber("0", gg.TYPE_DWORD)
+    for i = 2, 4 do
+        gg.alert(t(i .. ". Tamponu satın alın", i .. ". Purchase the bumper"))
+        gg.sleep(5000)
+        gg.refineNumber(tostring(i - 1), gg.TYPE_DWORD)
+    end
+    gg.getResults(200)
+    gg.editAll("-1", gg.TYPE_DWORD)
+    gg.alert(t("Başka bir araca gidin ve sonra aynı arabaya tekrar dönün.", "Go to another vehicle then return to the same vehicle."))
+    gg.clearResults()
+end
+
+function lastik()
+    gg.alert(t("Lastikleri 0 yapmak için odada olmanız şart!", "You must be in a room to make tires 0!"))
+    if valueFromClass("Wheel", "0x28C F") then
+        local results = gg.getResults(gg.getResultsCount())
+        local filtered = filterExactClassAndOffset(results, "Wheel", 0x28C)
+        local edit, remove = {}, {}
+        
+        if #filtered > 0 then
+            for _, val in ipairs(filtered) do
+                local valStr = tostring(val.value)
+                if valStr:sub(1, 1) == "0" and #valStr >= 11 then
+                    val.value = "0"
+                    table.insert(edit, val)
+                else
+                    table.insert(remove, val)
+                end
+            end
+            if #remove > 0 then gg.removeResults(remove) end
+            if #edit > 0 then gg.setValues(edit) else gg.toast(t("Uygun değer bulunamadı, liste temizlendi.", "No matching values found, list cleared.")) end
+        end
+        gg.clearResults()
+    end
+end
+
+function hasarsizaraba()
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    setvalue(Tester + 0x3CE4F20, 4, "D2800000h")
+    setvalue(Tester + 0x3CE4F20 + 0x4, 4, "~A8 RET")
+    setvalue(Tester + 0x3AA479C, 4, "D2800000h")
+    setvalue(Tester + 0x3AA479C + 0x4, 4, "~A8 RET")
+    gg.toast(t("açık", "on"))
+end
+
+function uzunisim()
+    gg.setRanges(gg.REGION_ANONYMOUS)
+    gg.searchNumber("12;1041009805:21", gg.TYPE_DWORD)
+    gg.refineNumber("12", gg.TYPE_DWORD)
+    gg.getResults(500)
+    gg.editAll("999999999", gg.TYPE_DWORD)
+    gg.clearResults()
+    gg.alert(t("Uzun isim baypass aktif edin", "Enable long name bypass"))
+    gg.toast(t("açık", "on"))
+end
+
+function bypass()
+    local Tester = gg.getRangesList('libil2cpp.so')[2].start
+    setvalue(Tester + 0x428C66C + 0x110, 4, "~A8 MOV W0, X0")
+    gg.toast(t("açık", "on!"))
+end
+
+function krom()
+    local submenu = gg.choice({
+        t("Krom = Araba + Jant", "Chrome = Car + Rims"),
+        t("Krom = Far + Çakar + Kaliper + Cam", "Chrome = Lights + Flasher + Caliper + Glass"),
+        t("Geri", "Back")
+    }, lastKromSelected or 0, Baslik())
+
+    if submenu == nil then return end
+    lastKromSelected = submenu
+
+    if submenu == 1 then kromArabaJant()
+    elseif submenu == 2 then kromFarCakarKaliperCam()
+    elseif submenu == 3 then main() end
+end
+
+function kromArabaJant()
+    gg.alert(t("Araba/jant rengine git\nAYNASAL sec ve GG'ye tikla", "Go to car/rim color\nSelect MIRROR and click GG"))
+    while not gg.isVisible() do end
+    gg.setVisible(false)
+    gg.setRanges(gg.REGION_ANONYMOUS)
+
+    for _ = 1, 3 do
+        gg.alert(t("Rengi yukari cek", "Pull color up"))
+        gg.sleep(2000)
+        gg.searchNumber(1, gg.TYPE_FLOAT)
+        gg.alert(t("Rengi asagi cek", "Pull color down"))
+        gg.sleep(2000)
+        gg.searchNumber(0, gg.TYPE_FLOAT)
+    end
+
+    gg.alert(t("Rengi yukari cek", "Pull color up"))
+    gg.sleep(2000)
+    gg.searchNumber(1, gg.TYPE_FLOAT)
+    gg.getResults(999)
+    gg.editAll(4, gg.TYPE_FLOAT)
+    gg.clearResults()
+    gg.clearList()
+    gg.alert(t("Krom icin ana rengi secebilirsiniz", "You can choose the base color for chrome"))
+    gg.toast(t("Acik", "ON"))
